@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <title>Todo App</title>
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- Navbar -->
+     
+
+    <nav class="bg-gray-800 text-white p-4">
+
+        <div class="container mx-auto flex justify-between">
+
+            <h1 class="text-xl font-bold">
+                Todo App
+            </h1>
+
+            <div class="space-x-4">
+
+                <a href="{% url 'home' %}">
+                    Home
+                </a>
+
+                {% if user.is_authenticated %}
+
+                    <form method="POST"
+                          action="{% url 'logout' %}"
+                          class="inline">
+
+                        {% csrf_token %}
+
+                        <button type="submit">
+                            Logout
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}">
+                        Login
+                    </a>
+
+                    <a href="{% url 'signup' %}">
+                        Signup
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    {% if messages %}
+
+        <div class="container mx-auto mt-4">
+
+            {% for message in messages %}
+
+                <div class="bg-green-200 text-green-800 p-3 rounded mb-2">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+    <!-- Page Content -->
+
+    <div class="container mx-auto mt-8">
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+</body>
+</html>

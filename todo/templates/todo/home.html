@@ -1,0 +1,85 @@
+{% extends 'todo/base.html' %}
+
+{% block content %}
+
+<h1 class="text-3xl font-bold text-center text-blue-600 mb-6">
+    Todo List
+</h1>
+
+<form method="POST" class="flex justify-center mb-4">
+
+    {% csrf_token %}
+
+    <input type="text"
+           name="title"
+           class="border rounded px-3 py-2 w-1/2 mr-2"
+           placeholder="Enter todo">
+
+    <button type="submit"
+            class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+
+        Add
+
+    </button>
+
+</form>
+
+<ul>
+
+    {% for todo in todos %}
+
+        <li class="bg-white shadow p-3 mb-2 flex justify-between items-center">
+
+            {% if todo.completed %}
+
+                <span>
+                    ✅ {{ todo.title }} (Done)
+                </span>
+
+                <a href="{% url 'uncomplete_todo' todo.id %}"
+                   class="bg-yellow-400 text-white px-2 py-1 rounded hover:bg-yellow-500">
+
+                    Undo
+
+                </a>
+
+            {% else %}
+
+                <span>
+                    {{ todo.title }}
+                </span>
+
+                <a href="{% url 'complete_todo' todo.id %}"
+                   class="bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600">
+
+                    Complete
+
+                </a>
+
+            {% endif %}
+
+            <div class="space-x-2">
+
+                <a href="{% url 'update_todo' todo.id %}"
+                   class="bg-indigo-500 text-white px-2 py-1 rounded hover:bg-indigo-600">
+
+                    Update
+
+                </a>
+
+                <a href="{% url 'delete_todo' todo.id %}"
+                   class="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600">
+
+                    Delete
+
+                </a>
+
+            </div>
+
+        </li>
+
+    {% endfor %}
+
+</ul>
+
+{% endblock %}
